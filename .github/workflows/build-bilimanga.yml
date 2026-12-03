@@ -33,6 +33,7 @@ jobs:
       - name: Test, lint, and build BiliManga APK
         run: >-
           ./gradlew -Pandroid.onlyEnableUnitTestForTheTestedBuildType=false
+          -x :src:zh:bilimanga:kspReleaseUnitTestKotlin
           :src:zh:bilimanga:testReleaseUnitTest
           :src:zh:bilimanga:lintRelease
           :src:zh:bilimanga:assembleRelease
