@@ -12,6 +12,14 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            common
+            compiler
+            core
+            gradle
+            lint-rules
+            src/zh/bilimanga
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -22,12 +30,19 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build BiliManga APK
-        run: ./gradlew :src:zh:bilimanga:assembleRelease
+      - name: Test, lint, and build BiliManga APK
+        run: >-
+          ./gradlew :src:zh:bilimanga:testReleaseUnitTest
+          :src:zh:bilimanga:lintRelease
+          :src:zh:bilimanga:assembleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BiliManga-test-apk
-          path: src/zh/bilimanga/build/outputs/apk/release/*.apk
+          path: |
+            src/zh/bilimanga/build/outputs/apk/release/*.apk
+            src/zh/bilimanga/build/outputs/apk/release/output-metadata.json
+            src/zh/bilimanga/build/test-results/testReleaseUnitTest/*.xml
+            src/zh/bilimanga/build/reports/lint-results-release.xml
           if-no-files-found: error

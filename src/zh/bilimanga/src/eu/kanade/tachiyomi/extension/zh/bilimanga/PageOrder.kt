@@ -7,7 +7,7 @@ fun <T> List<T>.toReaderOrder(chapterId: Long): List<T> {
     if (count <= 1) return this
 
     val order = IntArray(count) { it }
-    var state = chapterId * 588 + 974
+    var state = chapterId * 689 + 149
     for (i in count - 1 downTo 1) {
         state = (state * 9302 + 49397) % 233280
         val j = (state / 233280.0 * (i + 1)).toInt()
